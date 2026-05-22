@@ -2,210 +2,76 @@
 <html lang="en" data-bs-theme="dark">
 
 <head>
-    <title>Title</title>
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beyblade Burst Showcase</title>
 
-    <!-- Bootstrap CSS v5.3.8 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <div class="container">
-            <h1 class="text-center">Dynamic Collection Showcase</h1>
-        </div>
-        <div class="container">
 
+  <nav class="navbar navbar-expand-lg bg-dark border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Beyblade Burst</a>
+    </div>
+  </nav>
 
+  <header class="text-center py-5 hero-section">
+  <div class="container">
+    <img src="BeybladeFighting.jpg" alt="Beyblades fighting" class="hero-img mb-4">
 
+    <h1>Beyblade Burst Collection</h1>
+    <p class="lead">
+      A simple collection of Beyblade Burst beys with their types and stats.
+    </p>
+  </div>
+</header>
 
-            <div class="row">
-                <div class="col-12">
-                     <div class="card mb-3 col-3">
-                        <element id="BraveValkyrie">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Brave Valkyrie</h1>
-                                
-                                <p> *stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="RageLonginus">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1> Rage Longinus</h1>
-                                <p> *stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                 <div class="card mb-3 col-3">
-                        <element id=" WorldSpriggan">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1> World Spriggan</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                   <div class="card mb-3 col-3">
-                        <element id="VanishFafnir">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Vanish Fafnir</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                </div>
-            </div>
+  <main class="container my-4">
 
+    <section class="filter-box text-center mb-4">
+      <h2 class="mb-3">Filter by Type</h2>
 
-            <div class="row">
-                <div class="col-12">
-                    <div class="card mb-3 col-3">
-                        <element id=" GuiltyLonginus">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1> Guilty Longinus</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="  BurstSpriggan">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1> Burst Spriggan</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="WindKnight">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Wind Knight</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="Ultimatevalkyrie">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Ultimate valkyrie</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                </div>
-            </div>
+      <button class="btn btn-outline-light filter-btn" data-type="all">Show All</button>
+      <button class="btn btn-outline-danger filter-btn" data-type="Attack">Attack</button>
+      <button class="btn btn-outline-primary filter-btn" data-type="Defense">Defense</button>
+      <button class="btn btn-outline-success filter-btn" data-type="Stamina">Stamina</button>
+      <button class="btn btn-outline-warning filter-btn" data-type="Balance">Balance</button>
+    </section>
 
+   
+    <section>
+      <div id="beyContainer" class="row g-4"></div>
+    </section>
 
+  </main>
 
+  
+  <div id="beyModal" class="custom-modal hidden">
+    <div class="modal-box">
+      <button id="closeModal" class="close-btn">X</button>
 
-            <div class="row">
-                <div class="col-12">
-                    <div class="card mb-3 col-3">
-                        <element id=" Cho-ZAchilles">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Cho-Z Achilles</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id=" GeistFafnir">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1> Geist Fafnir</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                        </div>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="SprigganRequiem ">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Spriggan Requiem </h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </div>
-                        </element>
-                    </div>
-                    <div class="card mb-3 col-3">
-                        <element id="Drainfafnir">
-                            <div class="col-md-4"></div>
-                            <div class="card-body">
-                                <h1>Drain fafnir</h1>
-                                <p> *Stats* </p>
-                            </div>
-                        </element>
-                    </div>
-                </div>
-            </div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalType"></p>
+      <p id="modalStats"></p>
+      <p id="modalDetail"></p>
+    </div>
+  </div>
 
+  <footer class="text-center py-4 mt-5">
+    <p>Beyblade Burst Showcase</p>
+  </footer>
 
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-
-
-            <div class="row">
-                <div class="card mb-3 col-4">
-                    <element id="JudgementJoker ">
-                        <div class="col-md-4"></div>
-                        <div class="card-body">
-                            <h1>Judgement Joker</h1>
-                            <p> *Stats* </p>
-
-                        </div>
-                    </element>
-                </div>
-                <div class="card mb-3 col-4">
-                    <element id="  PrimeApocalypse">
-                        <div class="col-md-4"></div>
-                        <div class="card-body">
-                            <h1> Prime Apocalypse </h1>
-                            <p> *Stats* </p>
-                        </div>
-                    </element>
-                </div>
-                <div class="card mb-3 col-4">
-                    <element id=" DynamiteBelial">
-                        <div class="col-md-4"></div>
-                        <div class="card-body">
-                            <h1> Dynamite Belial</h1>
-                            <p> *Stats* </p>
-                        </div>
-                    </element>
-                </div>
-            </div>
-        </div>
-        </div>
-
-
-
-
-
-
-        </div>
-    </header>
-    <main></main>
-    <footer>
-        <!-- place footer here -->
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-    <script src="app.js"></script>
+  <
+  <script src="app.js"></script>
 </body>
 
 </html>
