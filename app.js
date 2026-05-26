@@ -2,6 +2,7 @@ const beyblades = [
   {
     name: "Brave Valkyrie",
     type: "Attack",
+    image: "Brave Valkyrie.png",
     attack: 9,
     defense: 5,
     stamina: 6,
@@ -12,6 +13,7 @@ const beyblades = [
   {
     name: "Rage Longinus",
     type: "Attack",
+    image: "Rage Longinus.png",
     attack: 10,
     defense: 6,
     stamina: 5,
@@ -22,6 +24,7 @@ const beyblades = [
   {
     name: "World Spriggan",
     type: "Balance",
+    image: "World Spriggan.png",
     attack: 8,
     defense: 8,
     stamina: 7,
@@ -32,6 +35,7 @@ const beyblades = [
   {
     name: "Vanish Fafnir",
     type: "Stamina",
+    image: "Vanish Fafnir.png",
     attack: 5,
     defense: 7,
     stamina: 10,
@@ -42,6 +46,7 @@ const beyblades = [
   {
     name: "Guilty Longinus",
     type: "Attack",
+    image: "Guilty Longinus.png",
     attack: 10,
     defense: 6,
     stamina: 5,
@@ -52,6 +57,7 @@ const beyblades = [
   {
     name: "Burst Spriggan",
     type: "Balance",
+    image: "Burst Spriggan.png",
     attack: 8,
     defense: 8,
     stamina: 8,
@@ -62,6 +68,7 @@ const beyblades = [
   {
     name: "Wind Knight",
     type: "Defense",
+    image: "Wind Knight.png",
     attack: 5,
     defense: 9,
     stamina: 8,
@@ -72,6 +79,7 @@ const beyblades = [
   {
     name: "Ultimate Valkyrie",
     type: "Attack",
+    image: "Ultimate Valkyrie.png",
     attack: 10,
     defense: 5,
     stamina: 6,
@@ -82,6 +90,7 @@ const beyblades = [
   {
     name: "Cho-Z Achilles",
     type: "Balance",
+    image: "Cho-Z Achilles.png",
     attack: 8,
     defense: 7,
     stamina: 7,
@@ -92,6 +101,7 @@ const beyblades = [
   {
     name: "Geist Fafnir",
     type: "Stamina",
+    image: "Geist Fafnir.png",
     attack: 5,
     defense: 7,
     stamina: 9,
@@ -102,6 +112,7 @@ const beyblades = [
   {
     name: "Spriggan Requiem",
     type: "Balance",
+    image: "Spriggan Requiem.png",
     attack: 8,
     defense: 8,
     stamina: 8,
@@ -112,6 +123,7 @@ const beyblades = [
   {
     name: "Drain Fafnir",
     type: "Stamina",
+    image: "Drain Fafnir.png",
     attack: 4,
     defense: 7,
     stamina: 9,
@@ -122,6 +134,7 @@ const beyblades = [
   {
     name: "Judgement Joker",
     type: "Attack",
+    image: "Judgement Joker.png",
     attack: 9,
     defense: 5,
     stamina: 5,
@@ -132,6 +145,7 @@ const beyblades = [
   {
     name: "Prime Apocalypse",
     type: "Attack",
+    image: "Prime Apocalypse.png",
     attack: 9,
     defense: 6,
     stamina: 5,
@@ -142,6 +156,7 @@ const beyblades = [
   {
     name: "Dynamite Belial",
     type: "Balance",
+    image: "Dynamite Belial.png",
     attack: 8,
     defense: 7,
     stamina: 7,
@@ -171,20 +186,28 @@ function render(list) {
     card.classList.add("col-12", "col-md-6", "col-lg-4");
 
     let featuredClass = "";
+    let featuredText = "";
 
     if (bey.featured === true) {
       featuredClass = "featured-card";
+      featuredText = "<p class='featured-label'>Featured Beyblade</p>";
     }
 
     card.innerHTML = `
       <div class="card h-100 text-center ${featuredClass}">
         <div class="card-body">
+          <img src="${bey.image}" alt="${bey.name}" class="bey-img">
+
           <h3>${bey.name}</h3>
+          ${featuredText}
+
           <span class="type-badge ${bey.type}">${bey.type}</span>
+
           <p>Attack: ${bey.attack}/10</p>
           <p>Defense: ${bey.defense}/10</p>
           <p>Stamina: ${bey.stamina}/10</p>
           <p>Burst Resistance: ${bey.burst}/10</p>
+
           <button class="btn btn-light more-info-btn">More Info</button>
         </div>
       </div>
@@ -195,6 +218,7 @@ function render(list) {
     btn.addEventListener("click", function() {
       modalTitle.textContent = bey.name;
       modalType.textContent = "Type: " + bey.type;
+
       modalStats.textContent =
         "Attack: " + bey.attack + "/10, " +
         "Defense: " + bey.defense + "/10, " +
